@@ -1,0 +1,7 @@
+# Benchmark harness 依赖
+# 推理栈（sglang 0.5.10rc0 / lightop / aiter / triton / torch）已全部预装在官方镜像内，
+# 无需额外 pip 安装。此处仅列出 harness 与汇总工具用到的第三方库。
+requests>=2.31.0
+
+# 精度评测（EvalScope 1.14.1）装在独立 venv，不污染 sglang venv：
+#   pip install "evalscope==1.14.1"

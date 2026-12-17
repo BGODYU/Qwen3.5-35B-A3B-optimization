@@ -1,0 +1,283 @@
+{
+  "created_at": "2026-12-10T05:47:43.696261+08:00",
+  "config": {
+    "base_url": "http://127.0.0.1:30000/v1",
+    "model": "/data/models/Qwen3.5-35B-A3B",
+    "tokenizer": "/data/models/Qwen3.5-35B-A3B",
+    "api_key": "EMPTY",
+    "api_mode": "completions",
+    "input_lengths": [
+      30720
+    ],
+    "output_length": 1000,
+    "rounds": 5,
+    "start_concurrency": 24,
+    "concurrency_step": 1,
+    "max_concurrency": 25,
+    "ttft_limit": 30.0,
+    "tps_limit": 15.0,
+    "seed": 2026,
+    "temperature": 0.0,
+    "timeout": 1800.0,
+    "request_stagger": 0.0,
+    "ignore_eos": true,
+    "trust_remote_code": true,
+    "output_dir": "/data/lipf/qwen35/verify/final_24_25_20261210_054738"
+  },
+  "decision_rule": {
+    "ttft": "trimmed mean of 5 round-level TTFT maxima < 30.0s",
+    "tokens_per_second": "trimmed mean of 5 round-level TPS minima > 15.0",
+    "trim": "drop one minimum and one maximum independently for every metric",
+    "failure_confirmation": "rerun five rounds once; stop only if confirmation also fails"
+  },
+  "length_results": [
+    {
+      "input_length": 30720,
+      "max_supported_concurrency": 24,
+      "stopped_by_failure": true,
+      "concurrency_tests": [
+        {
+          "concurrency": 24,
+          "passed": true,
+          "attempts": [
+            {
+              "rounds": [
+                {
+                  "request_count": 24,
+                  "success_count": 24,
+                  "failure_count": 0,
+                  "ttft_avg_s": 17.862386839697137,
+                  "ttft_max_s": 28.948471137322485,
+                  "tpot_avg_s": 0.02507306911762273,
+                  "tpot_max_s": 0.03953204346117792,
+                  "tps_avg": 44.571838413482006,
+                  "tps_min": 25.295934954185732,
+                  "round_index": 1
+                },
+                {
+                  "request_count": 24,
+                  "success_count": 24,
+                  "failure_count": 0,
+                  "ttft_avg_s": 17.794351325991254,
+                  "ttft_max_s": 28.923060884699225,
+                  "tpot_avg_s": 0.024938635381218637,
+                  "tpot_max_s": 0.03894455074048317,
+                  "tps_avg": 44.83749872756933,
+                  "tps_min": 25.677533338714113,
+                  "round_index": 2
+                },
+                {
+                  "request_count": 24,
+                  "success_count": 24,
+                  "failure_count": 0,
+                  "ttft_avg_s": 17.766586182600197,
+                  "ttft_max_s": 28.90036948863417,
+                  "tpot_avg_s": 0.02489753202142111,
+                  "tpot_max_s": 0.038924978306709046,
+                  "tps_avg": 44.915233549848786,
+                  "tps_min": 25.690444632248944,
+                  "round_index": 3
+                },
+                {
+                  "request_count": 24,
+                  "success_count": 24,
+                  "failure_count": 0,
+                  "ttft_avg_s": 17.89110264267462,
+                  "ttft_max_s": 29.001499531790614,
+                  "tpot_avg_s": 0.02493112292745134,
+                  "tpot_max_s": 0.038819451592638866,
+                  "tps_avg": 44.868416128107405,
+                  "tps_min": 25.76028148191627,
+                  "round_index": 4
+                },
+                {
+                  "request_count": 24,
+                  "success_count": 24,
+                  "failure_count": 0,
+                  "ttft_avg_s": 17.804591590499815,
+                  "ttft_max_s": 28.921471307054162,
+                  "tpot_avg_s": 0.024771631494895353,
+                  "tpot_max_s": 0.03862395888572937,
+                  "tps_avg": 45.14988243924671,
+                  "tps_min": 25.890665505277244,
+                  "round_index": 5
+                }
+              ],
+              "trimmed_mean": {
+                "ttft_avg_s": 17.820443252062734,
+                "ttft_max_s": 28.93100110969196,
+                "tpot_avg_s": 0.024922430110030366,
+                "tpot_max_s": 0.03889632687994369,
+                "tps_avg": 44.87371613517518,
+                "tps_min": 25.70941981762644
+              },
+              "all_requests_succeeded": true,
+              "ttft_pass": true,
+              "tps_pass": true,
+              "passed": true
+            }
+          ]
+        },
+        {
+          "concurrency": 25,
+          "passed": false,
+          "attempts": [
+            {
+              "rounds": [
+                {
+                  "request_count": 25,
+                  "success_count": 25,
+                  "failure_count": 0,
+                  "ttft_avg_s": 18.461551169790326,
+                  "ttft_max_s": 30.157876996323466,
+                  "tpot_avg_s": 0.026342513702504032,
+                  "tpot_max_s": 0.0406406161844268,
+                  "tps_avg": 42.41294381789876,
+                  "tps_min": 24.605926137094176,
+                  "round_index": 1
+                },
+                {
+                  "request_count": 25,
+                  "success_count": 25,
+                  "failure_count": 0,
+                  "ttft_avg_s": 18.458828163929283,
+                  "ttft_max_s": 30.12086242530495,
+                  "tpot_avg_s": 0.026033959131654315,
+                  "tpot_max_s": 0.04072689419021239,
+                  "tps_avg": 43.02638433905132,
+                  "tps_min": 24.553799642309162,
+                  "round_index": 2
+                },
+                {
+                  "request_count": 25,
+                  "success_count": 25,
+                  "failure_count": 0,
+                  "ttft_avg_s": 18.36573750190437,
+                  "ttft_max_s": 30.037468772381544,
+                  "tpot_avg_s": 0.025965682236334168,
+                  "tpot_max_s": 0.04050871412884127,
+                  "tps_avg": 43.18394928787826,
+                  "tps_min": 24.686046484206297,
+                  "round_index": 3
+                },
+                {
+                  "request_count": 25,
+                  "success_count": 25,
+                  "failure_count": 0,
+                  "ttft_avg_s": 18.403116149231792,
+                  "ttft_max_s": 30.094697948545218,
+                  "tpot_avg_s": 0.025928743048174843,
+                  "tpot_max_s": 0.040736008020634346,
+                  "tps_avg": 43.27715134057841,
+                  "tps_min": 24.548306242807634,
+                  "round_index": 4
+                },
+                {
+                  "request_count": 25,
+                  "success_count": 25,
+                  "failure_count": 0,
+                  "ttft_avg_s": 18.406564331762493,
+                  "ttft_max_s": 30.067186976782978,
+                  "tpot_avg_s": 0.02600025586552687,
+                  "tpot_max_s": 0.04071800832872515,
+                  "tps_avg": 43.088057272718004,
+                  "tps_min": 24.55915800023388,
+                  "round_index": 5
+                }
+              ],
+              "trimmed_mean": {
+                "ttft_avg_s": 18.422836214974524,
+                "ttft_max_s": 30.094249116877716,
+                "tpot_avg_s": 0.02599996574450512,
+                "tpot_max_s": 0.04069517290112145,
+                "tps_avg": 43.09946363321586,
+                "tps_min": 24.572961259879076
+              },
+              "all_requests_succeeded": true,
+              "ttft_pass": false,
+              "tps_pass": true,
+              "passed": false
+            },
+            {
+              "rounds": [
+                {
+                  "request_count": 25,
+                  "success_count": 25,
+                  "failure_count": 0,
+                  "ttft_avg_s": 18.37314010579139,
+                  "ttft_max_s": 30.083572341129184,
+                  "tpot_avg_s": 0.02608309574365556,
+                  "tpot_max_s": 0.04076626365379737,
+                  "tps_avg": 42.971548791768065,
+                  "tps_min": 24.53008714490935,
+                  "round_index": 1
+                },
+                {
+                  "request_count": 25,
+                  "success_count": 25,
+                  "failure_count": 0,
+                  "ttft_avg_s": 18.365546821020544,
+                  "ttft_max_s": 30.027400130406022,
+                  "tpot_avg_s": 0.026029339645009437,
+                  "tpot_max_s": 0.04062940915943952,
+                  "tps_avg": 43.05190819399808,
+                  "tps_min": 24.6127133199442,
+                  "round_index": 2
+                },
+                {
+                  "request_count": 25,
+                  "success_count": 25,
+                  "failure_count": 0,
+                  "ttft_avg_s": 18.368610084466635,
+                  "ttft_max_s": 30.029090377502143,
+                  "tpot_avg_s": 0.026237067912739737,
+                  "tpot_max_s": 0.04082159425138503,
+                  "tps_avg": 42.584231486913126,
+                  "tps_min": 24.49683845863201,
+                  "round_index": 3
+                },
+                {
+                  "request_count": 25,
+                  "success_count": 25,
+                  "failure_count": 0,
+                  "ttft_avg_s": 18.409675395190717,
+                  "ttft_max_s": 30.083265678957105,
+                  "tpot_avg_s": 0.026195565193436587,
+                  "tpot_max_s": 0.04093086809195854,
+                  "tps_avg": 42.67839421234628,
+                  "tps_min": 24.4314388288399,
+                  "round_index": 4
+                },
+                {
+                  "request_count": 25,
+                  "success_count": 25,
+                  "failure_count": 0,
+                  "ttft_avg_s": 18.445872514136134,
+                  "ttft_max_s": 30.114481882192194,
+                  "tpot_avg_s": 0.026233562346999056,
+                  "tpot_max_s": 0.04079672304057592,
+                  "tps_avg": 42.57816492594975,
+                  "tps_min": 24.511772649127046,
+                  "round_index": 5
+                }
+              ],
+              "trimmed_mean": {
+                "ttft_avg_s": 18.383808528482913,
+                "ttft_max_s": 30.06530946586281,
+                "tpot_avg_s": 0.026170741094697067,
+                "tpot_max_s": 0.04079486031525277,
+                "tps_avg": 42.744724830342484,
+                "tps_min": 24.512899417556138
+              },
+              "all_requests_succeeded": true,
+              "ttft_pass": false,
+              "tps_pass": true,
+              "passed": false
+            }
+          ]
+        }
+      ],
+      "first_failed_concurrency": 25
+    }
+  ]
+}

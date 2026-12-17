@@ -1,0 +1,9 @@
+# 仓库内容以 LF 结尾：shell / python 脚本在 Linux 容器里直接可执行
+* text=auto eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.jsonl text eol=lf
+*.md text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.csv text eol=lf

@@ -1,0 +1,78 @@
+Loading tokenizer: /data/models/Qwen3.5-35B-A3B
+
+=== input_length=61440 ===
+concurrency=1
+  attempt=1 round=1/5 success=1/1 ttft_max=3.317s tps_min=29.647
+  attempt=1 round=2/5 success=1/1 ttft_max=3.329s tps_min=29.399
+  attempt=1 round=3/5 success=1/1 ttft_max=3.291s tps_min=30.174
+  attempt=1 round=4/5 success=1/1 ttft_max=3.303s tps_min=29.953
+  attempt=1 round=5/5 success=1/1 ttft_max=3.313s tps_min=29.718
+concurrency=2
+  attempt=1 round=1/5 success=2/2 ttft_max=6.230s tps_min=28.823
+  attempt=1 round=2/5 success=2/2 ttft_max=6.186s tps_min=29.164
+  attempt=1 round=3/5 success=2/2 ttft_max=6.232s tps_min=29.047
+  attempt=1 round=4/5 success=2/2 ttft_max=6.241s tps_min=29.409
+  attempt=1 round=5/5 success=2/2 ttft_max=6.215s tps_min=28.550
+concurrency=3
+  attempt=1 round=1/5 success=3/3 ttft_max=9.043s tps_min=26.666
+  attempt=1 round=2/5 success=3/3 ttft_max=9.104s tps_min=26.728
+  attempt=1 round=3/5 success=3/3 ttft_max=9.085s tps_min=26.484
+  attempt=1 round=4/5 success=3/3 ttft_max=9.041s tps_min=26.565
+  attempt=1 round=5/5 success=3/3 ttft_max=9.031s tps_min=26.897
+concurrency=4
+  attempt=1 round=1/5 success=4/4 ttft_max=11.930s tps_min=24.669
+  attempt=1 round=2/5 success=4/4 ttft_max=11.949s tps_min=24.814
+  attempt=1 round=3/5 success=4/4 ttft_max=11.950s tps_min=25.312
+  attempt=1 round=4/5 success=4/4 ttft_max=11.955s tps_min=24.003
+  attempt=1 round=5/5 success=4/4 ttft_max=11.977s tps_min=25.190
+concurrency=5
+  attempt=1 round=1/5 success=5/5 ttft_max=14.801s tps_min=22.994
+  attempt=1 round=2/5 success=5/5 ttft_max=14.822s tps_min=23.158
+  attempt=1 round=3/5 success=5/5 ttft_max=14.773s tps_min=23.416
+  attempt=1 round=4/5 success=5/5 ttft_max=14.890s tps_min=23.550
+  attempt=1 round=5/5 success=5/5 ttft_max=14.834s tps_min=23.677
+concurrency=6
+  attempt=1 round=1/5 success=6/6 ttft_max=17.769s tps_min=21.673
+  attempt=1 round=2/5 success=6/6 ttft_max=17.740s tps_min=21.528
+  attempt=1 round=3/5 success=6/6 ttft_max=17.747s tps_min=21.497
+  attempt=1 round=4/5 success=6/6 ttft_max=17.704s tps_min=21.642
+  attempt=1 round=5/5 success=6/6 ttft_max=17.792s tps_min=21.450
+concurrency=7
+  attempt=1 round=1/5 success=7/7 ttft_max=20.568s tps_min=20.378
+  attempt=1 round=2/5 success=7/7 ttft_max=20.544s tps_min=20.365
+  attempt=1 round=3/5 success=7/7 ttft_max=20.599s tps_min=20.914
+  attempt=1 round=4/5 success=7/7 ttft_max=20.555s tps_min=20.683
+  attempt=1 round=5/5 success=7/7 ttft_max=20.611s tps_min=20.624
+concurrency=8
+  attempt=1 round=1/5 success=8/8 ttft_max=23.523s tps_min=19.511
+  attempt=1 round=2/5 success=8/8 ttft_max=23.543s tps_min=19.631
+  attempt=1 round=3/5 success=8/8 ttft_max=23.474s tps_min=19.754
+  attempt=1 round=4/5 success=8/8 ttft_max=23.528s tps_min=19.796
+  attempt=1 round=5/5 success=8/8 ttft_max=23.494s tps_min=19.376
+concurrency=9
+  attempt=1 round=1/5 success=9/9 ttft_max=26.396s tps_min=18.109
+  attempt=1 round=2/5 success=9/9 ttft_max=26.378s tps_min=18.174
+  attempt=1 round=3/5 success=9/9 ttft_max=26.414s tps_min=17.666
+  attempt=1 round=4/5 success=9/9 ttft_max=26.446s tps_min=18.437
+  attempt=1 round=5/5 success=9/9 ttft_max=26.441s tps_min=17.969
+concurrency=10
+  attempt=1 round=1/5 success=10/10 ttft_max=29.360s tps_min=11.828
+  attempt=1 round=2/5 success=10/10 ttft_max=29.389s tps_min=17.411
+  attempt=1 round=3/5 success=10/10 ttft_max=29.468s tps_min=17.164
+  attempt=1 round=4/5 success=10/10 ttft_max=29.373s tps_min=17.312
+  attempt=1 round=5/5 success=10/10 ttft_max=29.366s tps_min=17.120
+concurrency=11
+  attempt=1 round=1/5 success=11/11 ttft_max=32.346s tps_min=16.446
+  attempt=1 round=2/5 success=11/11 ttft_max=32.327s tps_min=16.346
+  attempt=1 round=3/5 success=11/11 ttft_max=32.259s tps_min=16.268
+  attempt=1 round=4/5 success=11/11 ttft_max=32.229s tps_min=16.240
+  attempt=1 round=5/5 success=11/11 ttft_max=32.193s tps_min=16.293
+  first attempt failed; running five-round confirmation
+  attempt=2 round=1/5 success=11/11 ttft_max=32.305s tps_min=16.281
+  attempt=2 round=2/5 success=11/11 ttft_max=32.179s tps_min=16.459
+  attempt=2 round=3/5 success=11/11 ttft_max=32.275s tps_min=16.235
+  attempt=2 round=4/5 success=11/11 ttft_max=32.087s tps_min=16.249
+  attempt=2 round=5/5 success=11/11 ttft_max=32.223s tps_min=16.118
+STOP: concurrency=11 failed confirmation
+
+Results written to /data/lipf/qwen35/verify/support60k_20261210_094402

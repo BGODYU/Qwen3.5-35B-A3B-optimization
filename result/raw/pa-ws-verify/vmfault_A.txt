@@ -1,0 +1,8 @@
+354:Invalid address access: 0x7fdca9600000, Error code: 3.
+356:>>>>>>>> KERNEL VMFault !!!! <<<<<<
+358:Invalid address access: 0x7fdca9600000, Error code: 3.
+360:>>>>>>>> KERNEL VMFault !!!! <<<<<<
+393:  File "/usr/lib/python3.10/threading.py", line 1016 in _bootstrap_innerInvalid address access: 0x7f275be03000, Error code: 3.
+395:Invalid address access: 0x7f275be03000, Error code: 3.
+397:>>>>>>>> KERNEL VMFault !!!! <<<<<<
+428:>>>>>>>> KERNEL VMFault !!!! <<<<<<

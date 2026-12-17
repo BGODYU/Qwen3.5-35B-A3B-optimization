@@ -1,0 +1,10 @@
+21:[PATCH:pa_ws] import hook 已安装，目标工作区 = 1073741824 字节 (1024 MB)
+22:[PATCH:pa_ws] hipMalloc site @0x7f5b597602fa: 工作区大小 -> 1073741824 字节 (1024 MB)
+23:[PATCH:pa_ws] hipMemset site @0x7f5b5976030b: 工作区大小 -> 1073741824 字节 (1024 MB)
+24:[PATCH:pa_ws] paged_attention 工作区越界修复已生效（等价于把 constexpr int temp_out_size 改成 1073741824 后重新编译 flash-attn）
+58:[PATCH:pa_ws] import hook 已安装，目标工作区 = 1073741824 字节 (1024 MB)
+76:[PATCH:pa_ws] import hook 已安装，目标工作区 = 1073741824 字节 (1024 MB)
+94:[PATCH:pa_ws] import hook 已安装，目标工作区 = 1073741824 字节 (1024 MB)
+95:[PATCH:pa_ws] hipMalloc site @0x7f76faae22fa: 工作区大小 -> 1073741824 字节 (1024 MB)
+96:[PATCH:pa_ws] hipMemset site @0x7f76faae230b: 工作区大小 -> 1073741824 字节 (1024 MB)
+97:[PATCH:pa_ws] paged_attention 工作区越界修复已生效（等价于把 constexpr int temp_out_size 改成 1073741824 后重新编译 flash-attn）

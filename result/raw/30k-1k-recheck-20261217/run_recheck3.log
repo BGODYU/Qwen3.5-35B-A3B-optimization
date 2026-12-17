@@ -1,0 +1,40 @@
+[2026-12-17 11:54:38] recheck3 申请 GPU 锁...
+[2026-12-17 11:54:38] recheck3 拿到 GPU 锁，开始执行
+[2026-12-17 11:54:38]
+=== 起服 extra_args='' mem_frac=0.84 max_prefill_tokens=65536
+no matching process
+[2026-12-17 11:56:55]
+=== ready after 130s
+[2026-12-17 11:57:00]
+=== 生产形状暖机
+[warmup] 4 条并发 × 30720 token -> http://127.0.0.1:30002/v1/completions
+[warmup] 完成
+[2026-12-17 11:57:13]
+=== 扫描 C=24..26
+concurrency=26
+  attempt=1 round=1/5 success=26/26 ttft_max=31.100s tps_min=23.960
+  attempt=1 round=2/5 success=26/26 ttft_max=31.061s tps_min=24.031
+  attempt=1 round=3/5 success=26/26 ttft_max=31.022s tps_min=24.053
+  attempt=1 round=4/5 success=26/26 ttft_max=31.025s tps_min=23.958
+  attempt=1 round=5/5 success=26/26 ttft_max=31.095s tps_min=24.027
+  first attempt failed; running five-round confirmation
+  attempt=2 round=1/5 success=26/26 ttft_max=31.112s tps_min=24.288
+  attempt=2 round=2/5 success=26/26 ttft_max=31.155s tps_min=24.226
+  attempt=2 round=3/5 success=26/26 ttft_max=31.163s tps_min=24.169
+  attempt=2 round=4/5 success=26/26 ttft_max=31.186s tps_min=23.893
+  attempt=2 round=5/5 success=26/26 ttft_max=31.132s tps_min=24.085
+STOP: concurrency=26 failed confirmation
+
+Results written to /data/lipf/qwen35/verify/final_24_26_20261217_115713
+BENCH_DIR=/data/lipf/qwen35/verify/final_24_26_20261217_115713
+input_length=30720 max_supported_concurrency=25 first_failed=26
+  conc=24  passed=True  ttft_max=28.73 tps_min=25.85
+  conc=25  passed=True  ttft_max=29.90 tps_min=24.74
+  conc=26  passed=False ttft_max=31.15 tps_min=24.16
+[2026-12-17 12:14:30]
+=== done -> /data/lipf/qwen35/verify/final_20261217_115438
+[2026-12-17 12:14:30]
+=== 停服
+killing: [5051, 5050, 5049, 5048, 4818]
+still alive: []
+[2026-12-17 12:14:37] recheck3 释放 GPU 锁 (rc=0)

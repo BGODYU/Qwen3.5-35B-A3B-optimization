@@ -1,0 +1,24 @@
+Loading tokenizer: /data/models/Qwen3.5-35B-A3B
+
+=== input_length=30720 ===
+concurrency=24
+  attempt=1 round=1/5 success=24/24 ttft_max=28.948s tps_min=25.296
+  attempt=1 round=2/5 success=24/24 ttft_max=28.923s tps_min=25.678
+  attempt=1 round=3/5 success=24/24 ttft_max=28.900s tps_min=25.690
+  attempt=1 round=4/5 success=24/24 ttft_max=29.001s tps_min=25.760
+  attempt=1 round=5/5 success=24/24 ttft_max=28.921s tps_min=25.891
+concurrency=25
+  attempt=1 round=1/5 success=25/25 ttft_max=30.158s tps_min=24.606
+  attempt=1 round=2/5 success=25/25 ttft_max=30.121s tps_min=24.554
+  attempt=1 round=3/5 success=25/25 ttft_max=30.037s tps_min=24.686
+  attempt=1 round=4/5 success=25/25 ttft_max=30.095s tps_min=24.548
+  attempt=1 round=5/5 success=25/25 ttft_max=30.067s tps_min=24.559
+  first attempt failed; running five-round confirmation
+  attempt=2 round=1/5 success=25/25 ttft_max=30.084s tps_min=24.530
+  attempt=2 round=2/5 success=25/25 ttft_max=30.027s tps_min=24.613
+  attempt=2 round=3/5 success=25/25 ttft_max=30.029s tps_min=24.497
+  attempt=2 round=4/5 success=25/25 ttft_max=30.083s tps_min=24.431
+  attempt=2 round=5/5 success=25/25 ttft_max=30.114s tps_min=24.512
+STOP: concurrency=25 failed confirmation
+
+Results written to /data/lipf/qwen35/verify/final_24_25_20261210_054738

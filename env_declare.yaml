@@ -1,0 +1,114 @@
+environment:
+  # ---- 硬件 ----
+  gpu:
+    model: BW1000
+    arch: gfx936
+    count: 2
+    visible_devices: "6,7"
+    vram_per_card: "65520 MiB"
+    interconnect: HSW (HySwitch, 1-hop, 额定 320 GB/s；实测裸 P2P 单向 169 GB/s)
+
+  # ---- 软件栈 ----
+  os: Ubuntu 22.04
+  dtk: "26.04"
+  python: "3.10"
+
+  # ---- 推理框架 ----
+  framework: sglang
+  framework_version: "0.5.10rc0"
+  attention_backend: fa3
+  mm_attention_backend: fa3
+  tensor_parallel_size: 2
+  pipeline_parallel_size: 1
+  dtype: bfloat16
+  kv_cache_dtype: fp8_e5m2
+  page_size: 64
+  mamba_scheduler_strategy: extra_buffer
+  speculative_algorithm: EAGLE
+  speculative_num_steps: 3
+  speculative_eagle_topk: 1
+  speculative_num_draft_tokens: 4
+  cuda_graph_max_bs: 32
+  mem_fraction_static: 0.84
+
+  # ---- 模型 ----
+  model:
+    name: Qwen3.5-35B-A3B
+    source: /data/models/Qwen3.5-35B-A3B
+    served_model_name: /data/models/Qwen3.5-35B-A3B
+    architecture:
+      layers_total: 40
+      gdn_layers: 30           # gated delta net / linear attention (Mamba-like O(1) state)
+      full_attention_layers: 10
+      experts: 256
+      top_k: 8
+      shared_experts: 1
+      mtp_layers: 1
+      dense: false             # MoE
+
+  # ---- 容器 ----
+  image: harbor.sourcefind.cn:5443/dcu/admin/base/sglang:0.5.10rc0-ubuntu22.04-dtk26.04-py3.10-20260410
+  container_name: lipf-qwen35
+  network: host
+  mounts:
+    - /opt/hyhal/:/opt/hyhal/:ro
+    - /data/models:/data/models
+    - /data/lipf:/data/lipf
+  devices:
+    - /dev/kfd
+    - /dev/dri
+    - /dev/mkfd
+    - /dev/mkfd
+
+  # ---- 服务端口 ----
+  endpoint: http://127.0.0.1:30000
+
+  # ---- 关键启动参数 ----
+  serve_args:
+    page_size: 64
+    mamba_scheduler_strategy: extra_buffer
+    kv_cache_dtype: fp8_e5m2
+    mem_fraction_static: 0.84
+    chunked_prefill_size: -1      # 30K 档必须为 -1（关分块）；128K 档改 65536
+    max_prefill_tokens: 65536      # 让一个 prefill 批装下两条 30720
+    cuda_graph_max_bs: 32
+    tp_size: 2
+    pp_size: 1
+
+  # ---- 优化补丁（运行时 monkey-patch，不改镜像源码）----
+  patch_mechanism:
+    launcher: sglang_patched.py
+    groups_env: SGLANG_PATCH_GROUPS
+    groups: [sched, gdn, moe_fuse, int8, moe_quant, zz_conv1d_tile, pa_ws]
+    envs:
+      SGLANG_PATCH_ATTN_MAX_LEN: 32768        # 修 CUDA Graph 固化 max_seqlen_k
+      SGLANG_PATCH_PREFILL_VARLEN: 1          # prefill 注意力走非 paged bf16 varlen
+      SGLANG_PATCH_GDN: all
+      SGLANG_SCHED_MAMBA_NOSYNC: 1
+      SGLANG_PATCH_MOE_SILU: triton
+      SGLANG_PATCH_MOE_SUM: triton
+      SGLANG_INT8_MOE: 1
+      SGLANG_INT8_MODE: w8a8
+      SGLANG_MOE_CONFIG_DIR: /data/lipf/qwen35/moe_cfg_int8
+      SGLANG_PATCH_MOE_FUSE_QUANT: 1
+      SGLANG_PATCH_PA_WS_BYTES: 1073741824    # flash_attn paged_attention 工作区 110MB -> 1 GiB
+      SGLANG_ENABLE_TP_MEMORY_INBALANCE_CHECK: 0   # 仅当目标卡有他人残留显存时需要
+
+  # ---- 基准口径 ----
+  benchmark:
+    perf_script: openai_concurrency_benchmark.py
+    perf_script_md5: 94d887f43ce9c89345210f20dcc6aa09
+    input_lengths: [30720, 61440, 131072]   # 30k / 60k / 128k，统一按 K=1024
+    output_length: 1000
+    rounds: 5
+    ttft_limit_s: 30
+    tps_limit: 15
+    accuracy:
+      tool: evalscope
+      version: "1.14.1"
+      dataset: gsm8k
+      api_mode: openai_api
+      eval_batch_size: 64
+      generation: {temperature: 0, top_p: 1, max_tokens: 32768, enable_thinking: true}
+      seed: 42
+      limit: null          # 全量 1319 题，不抽样、不删题

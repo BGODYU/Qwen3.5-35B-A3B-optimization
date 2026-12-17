@@ -1,0 +1,5 @@
+run,input_length,档位,备注,Cmax,判据
+30k-1k-final-20261210,30720,30K,baseline=10,25,trimmed TTFT_max < 30.0s 且 trimmed TPS_min > 15.0
+30k-1k-recheck-20261217,30720,30K,独立复测,25,trimmed TTFT_max < 30.0s 且 trimmed TPS_min > 15.0
+30k-1k-fuse-ab-off,30720,30K,silu·quant 融合关闭（受控 A/B）,24,trimmed TTFT_max < 30.0s 且 trimmed TPS_min > 15.0
+60k-1k-support,61440,60K,支撑档位,10,trimmed TTFT_max < 30.0s 且 trimmed TPS_min > 15.0
